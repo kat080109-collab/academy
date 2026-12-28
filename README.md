@@ -1,23 +1,32 @@
-# Сообщение доставлено в 2027
+# Новогодний адвент — Telegram-бот
 
-## Required file
-Upload the approved image from the project owner as `template.jpg` into the repository root. The bot uses its four answer panels.
+Самая простая версия: 4 вопроса, без базы данных, без хранения ответов ботом, без картинок и без рассылок в 2027 году.
 
-## Free services
-- Render Free Web Service: Python Flask app. Free services sleep after 15 minutes without traffic and can take about a minute to wake.
-- Supabase Free PostgreSQL: 500 MB. Low-activity projects may pause after 7 days; GitHub Actions calls /keepalive daily to reduce this risk, but it is not a guarantee.
-- GitHub Actions: daily scheduled workflow at 13:00 Moscow time (10:00 UTC).
+## Как работает
+- Пользователь нажимает /start.
+- Нажимает кнопку «задание дня» или отправляет /today.
+- С 28 по 31 декабря бот показывает соответствующий вопрос по московскому времени.
+- Пользователь отправляет ответ в чат; бот отвечает подтверждением.
+- 31 декабря после ответа бот присылает финальное поздравление.
 
-## Required Render environment variables
-- BOT_TOKEN: token from BotFather (keep secret)
-- WEBHOOK_SECRET: generate a long random secret in Render
-- DATABASE_URL: Supabase PostgreSQL connection string
+Бот не хранит ответы и не отправляет задания сам. Чтобы получить вопрос, пользователь сам открывает чат и нажимает кнопку.
 
-## Required GitHub Actions repository secrets
-- SERVICE_URL: Render service base URL, e.g. https://your-service.onrender.com
-- WEBHOOK_SECRET: same value as Render
+## Бесплатный запуск через Google Apps Script
+1. Откройте https://script.google.com/ и создайте новый проект.
+2. Замените содержимое файла Code.gs кодом из этого репозитория: https://github.com/kat080109-collab/academy/blob/main/Code.gs
+3. Откройте «Настройки проекта» → «Свойства скрипта» и добавьте:
+   - BOT_TOKEN — токен от @BotFather.
+   - WEBHOOK_KEY — придумайте длинный случайный пароль (не отправляйте его в чат и не публикуйте).
+4. Нажмите «Развернуть» → «Новое развертывание» → тип «Веб-приложение».
+   - Выполнять от имени: «Я».
+   - У кого есть доступ: «Все».
+   - Нажмите «Развернуть» и подтвердите разрешения Google.
+5. В редакторе выберите функцию setupWebhook и нажмите «Выполнить». Разрешите доступ, если Google попросит.
+6. Откройте Telegram и отправьте боту /start.
 
-## Telegram webhook
-After Render deploys, set Telegram webhook using the Bot API with URL https://<service>.onrender.com/telegram and secret_token equal to WEBHOOK_SECRET. Never commit BOT_TOKEN or database credentials.
+Важно: после изменения кода обновите развертывание через «Развернуть» → «Управление развертываниями» → карандаш → «Новая версия» → «Развернуть».
 
-Free-tier services have no uptime or exact delivery guarantee. Render may cold-start; scheduled workflow retries requests.
+## Ограничения
+Google Apps Script и Telegram — бесплатные для такого небольшого сценария, но бесплатные сервисы не дают SLA. Бот не делает ежедневную рассылку и не хранит ответы. Участник должен сам зайти в бот и запросить задание.
+
+Файлы bot.py и render.yaml относятся к прежнему варианту и для этой упрощённой версии не нужны.
