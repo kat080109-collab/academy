@@ -1,0 +1,16 @@
+name: Daily Telegram prompts
+on:
+  schedule:
+    - cron: "0 10 28-31 12 *"
+  workflow_dispatch:
+jobs:
+  broadcast:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send today's prompt
+        env:
+          SERVICE_URL: ${{ secrets.SERVICE_URL }}
+          WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
+        run: |
+          DAY=$(date -u +%-d)
+          curl --fail --show-error -X POST "$SERVICE_URL/cron/$DAY" -H "X-Cron-Secret: $WEBHOOK_SECRET"
