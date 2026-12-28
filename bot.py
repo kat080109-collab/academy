@@ -58,7 +58,7 @@ def menu():
 def letter(uid):
  with db() as c:
   with c.cursor() as q:q.execute("SELECT day,answer FROM answers WHERE user_id=%s",(uid,)); answers=dict(q.fetchall())
- im=Image.open("template.png").convert("RGBA")
+ im=Image.open("template.jpg").convert("RGBA")
  d=ImageDraw.Draw(im)
  try: font=ImageFont.truetype("DejaVuSans.ttf",13)
  except: font=ImageFont.load_default()
