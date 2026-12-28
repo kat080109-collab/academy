@@ -140,6 +140,11 @@ def webhook():
  try:process(request.get_json(force=True))
  except Exception:logging.exception("update failed")
  return "ok"
+@app.get("/keepalive")
+def keepalive():
+ with db() as c:
+  with c.cursor() as q:q.execute("SELECT COUNT(*) FROM users");n=q.fetchone()[0]
+ return jsonify(status="ok",users=n)
 @app.post("/cron/<int:day>")
 def cron(day):
  if request.headers.get("X-Cron-Secret")!=SECRET:return "forbidden",403
