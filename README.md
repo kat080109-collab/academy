@@ -1,16 +1,23 @@
 # Сообщение доставлено в 2027
 
-## Переменные Render
-- BOT_TOKEN — токен Telegram-бота из BotFather (секрет)
-- WEBHOOK_SECRET — случайная строка; можно сгенерировать в Render
-- DATABASE_URL — PostgreSQL connection string
+## Required file
+Upload the approved image from the project owner as `template.jpg` into the repository root. The bot uses its four answer panels.
 
-## Файлы
-В корне должны быть bot.py, requirements.txt и template.png (согласованный шаблон с четырьмя плашками).
+## Free services
+- Render Free Web Service: Python Flask app. Free services sleep after 15 minutes without traffic and can take about a minute to wake.
+- Supabase Free PostgreSQL: 500 MB. Low-activity projects may pause after 7 days; GitHub Actions calls /keepalive daily to reduce this risk, but it is not a guarantee.
+- GitHub Actions: daily scheduled workflow at 13:00 Moscow time (10:00 UTC).
 
-## Настройка после деплоя
-1. Установить webhook: POST https://api.telegram.org/bot<TOKEN>/setWebhook, JSON {"url":"https://<service>.onrender.com/telegram","secret_token":"<WEBHOOK_SECRET>"}.
-2. Ежедневно вызвать POST https://<service>.onrender.com/cron/28, затем /29, /30 и /31 в 13:00 МСК; заголовок X-Cron-Secret: <WEBHOOK_SECRET>.
-3. Проверка: GET /health.
+## Required Render environment variables
+- BOT_TOKEN: token from BotFather (keep secret)
+- WEBHOOK_SECRET: generate a long random secret in Render
+- DATABASE_URL: Supabase PostgreSQL connection string
 
-Важно: бесплатный Render засыпает при простое. Cron-вызов разбудит сервис, но доставка может задержаться. Бесплатный тариф не гарантирует точное время рассылки. PostgreSQL должен быть внешним и постоянным; локальная файловая БД не используется.
+## Required GitHub Actions repository secrets
+- SERVICE_URL: Render service base URL, e.g. https://your-service.onrender.com
+- WEBHOOK_SECRET: same value as Render
+
+## Telegram webhook
+After Render deploys, set Telegram webhook using the Bot API with URL https://<service>.onrender.com/telegram and secret_token equal to WEBHOOK_SECRET. Never commit BOT_TOKEN or database credentials.
+
+Free-tier services have no uptime or exact delivery guarantee. Render may cold-start; scheduled workflow retries requests.
