@@ -119,9 +119,10 @@ def process(u):
 def daily(day):
  title,prompt=TASKS[day]
  with db() as c:
-  with c.cursor() as q:q.execute("SELECT 1 FROM sent WHERE day=%s",(day,))
-  if q.fetchone():return {"already_sent":True}
-  with c.cursor() as q:q.execute("SELECT chat_id FROM users");chats=[r[0] for r in q.fetchall()]
+  with c.cursor() as q:
+   q.execute("SELECT 1 FROM sent WHERE day=%s",(day,)); already=bool(q.fetchone())
+   if already:return {"already_sent":True}
+   q.execute("SELECT chat_id FROM users");chats=[r[0] for r in q.fetchall()]
  sent=0
  for chat in chats:
   try:send(chat,f"день {day-27} из 4\n\n{title}\n\n{prompt}\n\nнажми кнопку, чтобы ответить.",{"inline_keyboard":[[{"text":"ответить на вопрос","callback_data":f"answer:{day}"}]]});sent+=1
