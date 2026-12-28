@@ -60,11 +60,11 @@ def letter(uid):
   with c.cursor() as q:q.execute("SELECT day,answer FROM answers WHERE user_id=%s",(uid,)); answers=dict(q.fetchall())
  im=Image.open("template.png").convert("RGBA")
  d=ImageDraw.Draw(im)
- try: font=ImageFont.truetype("DejaVuSans.ttf",18)
+ try: font=ImageFont.truetype("DejaVuSans.ttf",13)
  except: font=ImageFont.load_default()
  w,h=im.size
  # Four approved translucent panels, placed as a 2x2 grid over the lower half.
- boxes=[(int(w*.075),int(h*.405),int(w*.485),int(h*.61)),(int(w*.515),int(h*.405),int(w*.925),int(h*.61)),(int(w*.075),int(h*.635),int(w*.485),int(h*.84)),(int(w*.515),int(h*.635),int(w*.925),int(h*.84))]
+ boxes=[(61,442,396,665),(423,442,758,665),(61,689,396,912),(423,689,758,912)]
  overlay=Image.new("RGBA",im.size,(0,0,0,0)); od=ImageDraw.Draw(overlay)
  for i,b in enumerate(boxes):
   od.rounded_rectangle(b,radius=18,fill=(255,249,251,238),outline=(218,139,166,255),width=2)
@@ -78,10 +78,10 @@ def letter(uid):
     if line:lines.append(line)
     line=word
   if line:lines.append(line)
-  yy=y1+42
+  yy=y1+36
   for ln in lines:
-   if yy>y2-18:break
-   od.text((x1+14,yy),ln,font=font,fill=(75,54,63,255)); yy+=22
+   if yy>y2-14:break
+   od.text((x1+14,yy),ln,font=font,fill=(75,54,63,255)); yy+=16
  im=Image.alpha_composite(im,overlay).convert("RGB")
  b=BytesIO(); im.save(b,"PNG"); b.seek(0); return b
 def photo(chat,bio,caption):
